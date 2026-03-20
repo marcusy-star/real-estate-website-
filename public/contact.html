@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Prestige Realty</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="/" class="logo">
+        <span class="logo-icon">&#9965;</span>
+        <span class="logo-text">Prestige<span class="logo-accent">Realty</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/listings.html">Listings</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/contact.html" class="active">Contact</a></li>
+        <li><a href="#" class="btn btn-nav" id="navCtaBtn">Get Free Consultation</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Contact <span class="text-accent">Us</span></h1>
+      <p>We'd love to hear from you. Reach out and let's start a conversation.</p>
+    </div>
+  </section>
+
+  <!-- Contact Content -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Contact Form -->
+        <div class="contact-form-card">
+          <h2>Send Us a Message</h2>
+          <form id="contactForm" onsubmit="submitContact(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name *</label>
+                <input type="text" name="firstName" required>
+              </div>
+              <div class="form-group">
+                <label>Last Name *</label>
+                <input type="text" name="lastName" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Email *</label>
+                <input type="email" name="email" required>
+              </div>
+              <div class="form-group">
+                <label>Phone *</label>
+                <input type="tel" name="phone" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>What can we help you with? *</label>
+              <select name="subject" required>
+                <option value="">Select a topic...</option>
+                <option value="buying">I want to buy a property</option>
+                <option value="selling">I want to sell my property</option>
+                <option value="valuation">I need a home valuation</option>
+                <option value="investing">Investment opportunities</option>
+                <option value="general">General inquiry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Budget Range</label>
+              <select name="budget">
+                <option value="">Select budget range...</option>
+                <option value="under-300k">Under $300,000</option>
+                <option value="300k-500k">$300,000 – $500,000</option>
+                <option value="500k-750k">$500,000 – $750,000</option>
+                <option value="750k-1m">$750,000 – $1,000,000</option>
+                <option value="over-1m">Over $1,000,000</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message *</label>
+              <textarea name="message" rows="5" placeholder="Tell us about your real estate needs..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" name="consent" required>
+                I agree to be contacted by Prestige Realty regarding my inquiry.
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          </form>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info-card">
+          <h2>Get In Touch</h2>
+          <div class="info-item">
+            <div class="info-icon">&#128205;</div>
+            <div>
+              <h4>Visit Our Office</h4>
+              <p>123 Main Street, Suite 200<br>Anytown, ST 12345</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">&#128222;</div>
+            <div>
+              <h4>Call Us</h4>
+              <p>(555) 123-4567<br>Mon-Sat: 9AM - 7PM</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">&#9993;</div>
+            <div>
+              <h4>Email Us</h4>
+              <p>info@prestigerealty.com<br>We respond within 24 hours</p>
+            </div>
+          </div>
+
+          <div class="quick-contact">
+            <h3>Quick Contact</h3>
+            <p>Need a fast response? Call us directly or use the form. Our team is standing by to help you with your real estate needs.</p>
+            <a href="tel:5551234567" class="btn btn-primary btn-full">Call Now: (555) 123-4567</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Prestige Realty. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lead Modal -->
+  <div class="modal-overlay" id="leadModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h2>Schedule a Free Consultation</h2>
+      <form id="consultationForm" onsubmit="submitConsultation(event)">
+        <div class="form-group"><input type="text" name="name" placeholder="Full Name" required></div>
+        <div class="form-group"><input type="email" name="email" placeholder="Email" required></div>
+        <div class="form-group"><input type="tel" name="phone" placeholder="Phone" required></div>
+        <div class="form-group">
+          <select name="interest" required>
+            <option value="">I'm interested in...</option>
+            <option value="buying">Buying</option>
+            <option value="selling">Selling</option>
+            <option value="both">Both</option>
+            <option value="investing">Investing</option>
+          </select>
+        </div>
+        <div class="form-group"><textarea name="message" rows="3" placeholder="Tell us more..."></textarea></div>
+        <button type="submit" class="btn btn-primary btn-full">Request Consultation</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/properties.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

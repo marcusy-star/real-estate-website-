@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Listings — Prestige Realty</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="/" class="logo">
+        <span class="logo-icon">&#9965;</span>
+        <span class="logo-text">Prestige<span class="logo-accent">Realty</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/listings.html" class="active">Listings</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="#" class="btn btn-nav" id="navCtaBtn">Get Free Consultation</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Property <span class="text-accent">Listings</span></h1>
+      <p>Browse our curated selection of exceptional properties</p>
+    </div>
+  </section>
+
+  <!-- Filters & Listings -->
+  <section class="section listings-section">
+    <div class="container">
+      <!-- Filters -->
+      <div class="filters-bar">
+        <div class="filter-group">
+          <label>Location</label>
+          <input type="text" id="filterLocation" placeholder="Search location...">
+        </div>
+        <div class="filter-group">
+          <label>Type</label>
+          <select id="filterType">
+            <option value="">All Types</option>
+            <option value="house">House</option>
+            <option value="condo">Condo</option>
+            <option value="townhouse">Townhouse</option>
+            <option value="land">Land</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Price</label>
+          <select id="filterPrice">
+            <option value="">Any Price</option>
+            <option value="0-300000">Under $300K</option>
+            <option value="300000-500000">$300K – $500K</option>
+            <option value="500000-750000">$500K – $750K</option>
+            <option value="750000-1000000">$750K – $1M</option>
+            <option value="1000000-999999999">$1M+</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Bedrooms</label>
+          <select id="filterBeds">
+            <option value="">Any</option>
+            <option value="1">1+</option>
+            <option value="2">2+</option>
+            <option value="3">3+</option>
+            <option value="4">4+</option>
+            <option value="5">5+</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Sort By</label>
+          <select id="filterSort">
+            <option value="featured">Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="newest">Newest</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="applyFilters()">Apply Filters</button>
+      </div>
+
+      <!-- Results -->
+      <div class="results-header">
+        <p id="resultsCount">Loading properties...</p>
+      </div>
+
+      <div class="property-grid" id="listingsGrid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Listing CTA -->
+  <section class="section cta-section">
+    <div class="container">
+      <div class="cta-card cta-inline">
+        <div class="cta-content">
+          <h2>Can't Find What You're Looking For?</h2>
+          <p>Tell us your requirements and we'll find properties that match — including off-market listings not shown here.</p>
+        </div>
+        <form class="cta-form cta-form-inline" id="buyerForm" onsubmit="submitBuyerLead(event)">
+          <input type="text" name="name" placeholder="Your Name" required>
+          <input type="email" name="email" placeholder="Email" required>
+          <input type="tel" name="phone" placeholder="Phone" required>
+          <textarea name="requirements" placeholder="Describe your ideal property..." rows="2" required></textarea>
+          <button type="submit" class="btn btn-primary btn-full">Send Requirements</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="/" class="logo">
+            <span class="logo-icon">&#9965;</span>
+            <span class="logo-text">Prestige<span class="logo-accent">Realty</span></span>
+          </a>
+          <p>Your trusted partner in finding the perfect home.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/listings.html">Listings</a></li>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <ul class="contact-info">
+            <li>&#128205; 123 Main Street, Suite 200</li>
+            <li>&#128222; (555) 123-4567</li>
+            <li>&#9993; info@prestigerealty.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Prestige Realty. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lead Capture Modal -->
+  <div class="modal-overlay" id="leadModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h2>Schedule a Free Consultation</h2>
+      <p>Tell us what you're looking for and one of our expert agents will reach out within 24 hours.</p>
+      <form id="consultationForm" onsubmit="submitConsultation(event)">
+        <div class="form-group">
+          <input type="text" name="name" placeholder="Full Name" required>
+        </div>
+        <div class="form-group">
+          <input type="email" name="email" placeholder="Email Address" required>
+        </div>
+        <div class="form-group">
+          <input type="tel" name="phone" placeholder="Phone Number" required>
+        </div>
+        <div class="form-group">
+          <select name="interest" required>
+            <option value="">I'm interested in...</option>
+            <option value="buying">Buying a Home</option>
+            <option value="selling">Selling a Home</option>
+            <option value="both">Buying & Selling</option>
+            <option value="investing">Real Estate Investing</option>
+            <option value="renting">Renting</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <textarea name="message" placeholder="Tell us more..." rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Request Consultation</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/properties.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prestige Realty — Find Your Dream Home</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="/" class="logo">
+        <span class="logo-icon">&#9965;</span>
+        <span class="logo-text">Prestige<span class="logo-accent">Realty</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="/" class="active">Home</a></li>
+        <li><a href="/listings.html">Listings</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="#" class="btn btn-nav" id="navCtaBtn">Get Free Consultation</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <h1>Find Your Perfect <span class="text-accent">Home</span></h1>
+      <p class="hero-subtitle">Discover exceptional properties in the most desirable neighborhoods. Let us guide you to your dream home.</p>
+
+      <!-- Property Search Bar -->
+      <div class="search-bar">
+        <div class="search-field">
+          <label>Location</label>
+          <input type="text" id="searchLocation" placeholder="City, neighborhood, or ZIP">
+        </div>
+        <div class="search-field">
+          <label>Property Type</label>
+          <select id="searchType">
+            <option value="">All Types</option>
+            <option value="house">House</option>
+            <option value="condo">Condo</option>
+            <option value="townhouse">Townhouse</option>
+            <option value="land">Land</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Price Range</label>
+          <select id="searchPrice">
+            <option value="">Any Price</option>
+            <option value="0-300000">Under $300K</option>
+            <option value="300000-500000">$300K – $500K</option>
+            <option value="500000-750000">$500K – $750K</option>
+            <option value="750000-1000000">$750K – $1M</option>
+            <option value="1000000-999999999">$1M+</option>
+          </select>
+        </div>
+        <button class="btn btn-primary search-btn" onclick="searchProperties()">
+          Search Properties
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Listings -->
+  <section class="section featured-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Featured <span class="text-accent">Listings</span></h2>
+        <p>Hand-picked properties that represent the best value in today's market</p>
+      </div>
+      <div class="property-grid" id="featuredGrid">
+        <!-- Populated by JS -->
+      </div>
+      <div class="section-cta">
+        <a href="/listings.html" class="btn btn-outline">View All Listings</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lead Capture - Home Valuation -->
+  <section class="section cta-section">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-content">
+          <h2>What's Your Home Worth?</h2>
+          <p>Get a free, no-obligation home valuation from our expert team. Find out the true market value of your property in minutes.</p>
+        </div>
+        <form class="cta-form" id="valuationForm" onsubmit="submitValuation(event)">
+          <input type="text" name="address" placeholder="Property Address" required>
+          <input type="text" name="name" placeholder="Your Full Name" required>
+          <input type="email" name="email" placeholder="Your Email" required>
+          <input type="tel" name="phone" placeholder="Phone Number" required>
+          <button type="submit" class="btn btn-primary btn-full">Get Free Valuation</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="section why-us-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why Choose <span class="text-accent">Prestige Realty</span></h2>
+        <p>We're not just selling homes — we're building relationships</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">&#127968;</div>
+          <h3>500+ Homes Sold</h3>
+          <p>A proven track record of successfully matching buyers with their perfect properties.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128200;</div>
+          <h3>Market Expertise</h3>
+          <p>Deep local knowledge and real-time market insights to get you the best deal.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#129309;</div>
+          <h3>Dedicated Support</h3>
+          <p>Personalized service from first inquiry to closing day and beyond.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#11088;</div>
+          <h3>5-Star Reviews</h3>
+          <p>Hundreds of happy clients who trusted us with their biggest investment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>What Our <span class="text-accent">Clients</span> Say</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Prestige Realty made our home buying experience seamless. They found us the perfect home within our budget in just two weeks!"</p>
+          <div class="testimonial-author">
+            <strong>Sarah & Michael T.</strong>
+            <span>First-time Buyers</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Sold our house above asking price in 5 days. The marketing strategy and negotiation skills were exceptional."</p>
+          <div class="testimonial-author">
+            <strong>David R.</strong>
+            <span>Home Seller</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Professional, responsive, and truly cared about finding the right investment property for us. Highly recommend!"</p>
+          <div class="testimonial-author">
+            <strong>Jennifer L.</strong>
+            <span>Real Estate Investor</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Signup -->
+  <section class="section newsletter-section">
+    <div class="container">
+      <div class="newsletter-card">
+        <h2>Stay Ahead of the Market</h2>
+        <p>Get exclusive listings, market updates, and real estate tips delivered to your inbox weekly.</p>
+        <form class="newsletter-form" id="newsletterForm" onsubmit="submitNewsletter(event)">
+          <input type="text" name="name" placeholder="Your Name" required>
+          <input type="email" name="email" placeholder="Your Email" required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="/" class="logo">
+            <span class="logo-icon">&#9965;</span>
+            <span class="logo-text">Prestige<span class="logo-accent">Realty</span></span>
+          </a>
+          <p>Your trusted partner in finding the perfect home. Serving the community with integrity since 2010.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/listings.html">Listings</a></li>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="/listings.html">Buy a Home</a></li>
+            <li><a href="/contact.html">Sell a Home</a></li>
+            <li><a href="/contact.html">Home Valuation</a></li>
+            <li><a href="/contact.html">Investment Consulting</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <ul class="contact-info">
+            <li>&#128205; 123 Main Street, Suite 200</li>
+            <li>&#128222; (555) 123-4567</li>
+            <li>&#9993; info@prestigerealty.com</li>
+            <li>&#128337; Mon-Sat: 9AM - 7PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Prestige Realty. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lead Capture Modal -->
+  <div class="modal-overlay" id="leadModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h2>Schedule a Free Consultation</h2>
+      <p>Tell us what you're looking for and one of our expert agents will reach out within 24 hours.</p>
+      <form id="consultationForm" onsubmit="submitConsultation(event)">
+        <div class="form-group">
+          <input type="text" name="name" placeholder="Full Name" required>
+        </div>
+        <div class="form-group">
+          <input type="email" name="email" placeholder="Email Address" required>
+        </div>
+        <div class="form-group">
+          <input type="tel" name="phone" placeholder="Phone Number" required>
+        </div>
+        <div class="form-group">
+          <select name="interest" required>
+            <option value="">I'm interested in...</option>
+            <option value="buying">Buying a Home</option>
+            <option value="selling">Selling a Home</option>
+            <option value="both">Buying & Selling</option>
+            <option value="investing">Real Estate Investing</option>
+            <option value="renting">Renting</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <textarea name="message" placeholder="Tell us more about what you're looking for..." rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Request Consultation</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/properties.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
